@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BogotaFitDeals | Reebok Rapid Strike en WebAR</title>
+
+  <script
+    type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js">
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --color-principal: #000000;
+      --color-secundario: #ffffff;
+      --color-gris: #eeeeee;
+      --color-promocion: #d71920;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--color-secundario);
+      color: var(--color-principal);
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--color-principal);
+      color: var(--color-secundario);
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      letter-spacing: 3px;
+    }
+
+    main {
+      width: min(1100px, 92%);
+      margin: 35px auto;
+    }
+
+    .producto {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .visor {
+      min-height: 500px;
+      background-color: var(--color-gris);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 500px;
+      background-color: var(--color-gris);
+    }
+
+    .ar-button {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      border: none;
+      border-radius: 30px;
+      padding: 14px 24px;
+      background-color: var(--color-principal);
+      color: var(--color-secundario);
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .informacion h2 {
+      font-size: 2.3rem;
+      margin-bottom: 15px;
+    }
+
+    .descripcion {
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    .beneficios {
+      margin: 20px 0;
+      padding-left: 22px;
+    }
+
+    .precio-anterior {
+      color: #666666;
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    .precio-actual {
+      color: var(--color-promocion);
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .cta {
+      display: inline-block;
+      background-color: var(--color-principal);
+      color: var(--color-secundario);
+      padding: 15px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: opacity 0.2s ease;
+    }
+
+    .cta:hover {
+      opacity: 0.8;
+    }
+
+    .qr-section {
+      margin-top: 45px;
+      padding: 30px;
+      background-color: var(--color-gris);
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    #qrCode {
+      display: flex;
+      justify-content: center;
+      margin: 20px auto;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 25px;
+      background-color: var(--color-principal);
+      color: var(--color-secundario);
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+      .producto {
+        grid-template-columns: 1fr;
+      }
+
+      .visor,
+      model-viewer {
+        min-height: 400px;
+        height: 400px;
+      }
+
+      .informacion h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>BOGOTAFITDEALS</h1>
+    <p>Descubre productos que se adaptan a tu ritmo</p>
+  </header>
+
+  <main>
+
+    <section class="producto">
+
+      <div class="visor">
+
+        <model-viewer
+          src="modelo.glb"
+          alt="Modelo tridimensional de los Reebok Men's Rapid Strike Shoes"
+          ar
+          ar-modes="webxr scene-viewer quick-look"
+          ar-placement="floor"
+          ar-scale="auto"
+          camera-controls
+          auto-rotate
+          shadow-intensity="1.2"
+          exposure="1"
+          touch-action="pan-y">
+
+          <button class="ar-button" slot="ar-button" type="button">
+            Ver en mi espacio
+          </button>
+
+        </model-viewer>
+
+      </div>
+
+      <div class="informacion">
+
+        <h2>Reebok Men's Rapid Strike Shoes</h2>
+
+        <p class="descripcion">
+          Reebok Rapid Strike: tenis deportivos para hombre pensados
+          para caminata, entrenamiento, gimnasio y uso diario.
+          Una opción versátil para acompañarte durante diferentes
+          actividades y momentos del día.
+        </p>
+
+        <ul class="beneficios">
+          <li>Comodidad todo el día, ideal para largas jornadas de pie.</li>
+          <li>Amortiguación ligera que reduce el impacto en cada paso.</li>
+          <li>Diseño versátil para gimnasio, caminata o uso casual.</li>
+          <li>Materiales transpirables que mantienen el pie fresco.</li>
+          <li>Buen agarre y durabilidad para uso frecuente.</li>
+        </ul>
+
+        <p class="precio-anterior">
+          Oferta limitada
+        </p>
+
+        <p class="precio-actual">
+          25% de descuento adicional
+        </p>
+
+        <a
+          class="cta"
+          href="https://www.amazon.com/dp/B0G5BZKZWX?pd_rd_i=B0G5BZKZWX&pf_rd_p=f1e9beb5-f371-4587-80fb-3d96ad74443b&pf_rd_r=M8X4D4NNEWECVS11EKSQ&pd_rd_wg=8aAhr&pd_rd_w=nkotK&pd_rd_r=f970519f-e19e-414f-a199-38a75ae534d7&th=1&psc=1"
+          target="_blank"
+          rel="noopener noreferrer">
+          Comprar ahora
+        </a>
+
+        <p style="margin-top: 12px; font-size: 0.85rem; color: #666666;">
+          En tu primer par. Consulta las condiciones de la oferta
+          en el sitio de compra.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <section class="qr-section">
+
+      <h2>Explora los Reebok Rapid Strike desde tu celular</h2>
+
+      <p>
+        Escanea el código QR para abrir la experiencia y usar la
+        realidad aumentada desde un dispositivo compatible.
+      </p>
+
+      <div id="qrCode"></div>
+
+      <p style="font-size: 0.9rem; color: #666666;">
+        Explora el producto en RA y encuentra la recomendación
+        especial de BogotaFitDeals para esta feria.
+      </p>
+
+    </section>
+
+  </main>
+
+
+  <footer>
+
+    <p>
+      BogotaFitDeals · Experiencia comercial WebAR
+    </p>
+
+    <p style="margin-top: 8px; font-size: 0.85rem; color: #cccccc;">
+      BogotaFitDeals trabaja bajo un modelo de marketing de afiliados
+      y promociona productos de diferentes marcas mediante contenido
+      digital y enlaces de compra.
+    </p>
+
+  </footer>
+
+
+  <script>
+
+    new QRCode(document.querySelector("#qrCode"), {
+      text: window.location.href,
+      width: 180,
+      height: 180,
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+  </script>
+
+</body>
+</html>
